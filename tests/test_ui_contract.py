@@ -13,6 +13,7 @@ from tabs.explore_tab import explore_tab_layout  # noqa: E402
 from tabs.compare_tab import compare_tab_layout  # noqa: E402
 
 E = Engine()
+SWEEP_POINTS = 181  # 0 to 90 degrees in 0.5 degree steps
 
 
 def sources(layout):
@@ -94,11 +95,11 @@ class TestCompareUI(unittest.TestCase):
         self.assertAlmostEqual(second.value, 70.0)
 
     def test_tc_ui_06_sweep_has_181_points(self):
-        """AC7: range sweep holds 181 angle/range pairs."""
+        """AC7: each throw's range sweep holds 181 angle/range pairs (one curve per throw)."""
         layout, actions = compare_tab_layout(E, {})
         actions["refresh"]()
-        sweep = [s for s in sources(layout) if len(s.data.get("x", [])) == 181]
-        self.assertEqual(len(sweep), 1)
+        sweep = [s for s in sources(layout) if len(s.data.get("x", [])) == SWEEP_POINTS]
+        self.assertEqual(len(sweep), 2)
 
     def test_tc_ui_08_all_callbacks_run(self):
         """AC11: every compare action runs without exception."""
