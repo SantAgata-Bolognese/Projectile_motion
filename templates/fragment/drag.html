@@ -1,0 +1,19 @@
+{# section: order=25 label="Air drag" #}
+<div class="sv-page">
+  <section class="sv-hero">
+    <div>
+      <p class="sv-eyebrow">Air drag</p>
+      <h2>What does air take away from the ideal path?</h2>
+      <p class="sv-lead">Drag force grows with the square of speed. The slider sets its strength from none to strong.</p>
+    </div>
+  </section>
+  <div class="sv-equation">\[ \dot x = v_x,\quad \dot y = v_y,\quad \dot v_x = -k\,s\,v_x,\quad \dot v_y = -g - k\,s\,v_y,\quad s = \sqrt{v_x^2+v_y^2} \]</div>
+  <p>The equations are integrated numerically. The closed-form ideal formulas remain the reference for k = 0.</p>
+  <div class="sv-cards">
+    <div class="sv-card"><h3>Dashed versus solid</h3><p>The dashed line is the ideal parabola with no air; the solid line has air.</p></div>
+    <div class="sv-card"><h3>Readouts</h3><p>The table shows range, peak height and flight time with air, without air, and the difference.</p></div>
+    <div class="sv-card"><h3>Steeper descent</h3><p>The dotted mirror reflects the ascent about the apex. With drag the descent is steeper than the mirror.</p></div>
+  </div>
+  <div class="sv-qa"><details><summary>Why do range, height and time drop with air?</summary><p>Drag removes kinetic energy and slows the horizontal and vertical motion, so the path is shorter and lower.</p></details></div>
+  <div class="sv-qa"><details><summary>Why is the landing steeper than the launch?</summary><p>Drag slows the horizontal velocity more over the long descent, so the falling ball ends with a larger vertical share.</p></details></div>
+</div>

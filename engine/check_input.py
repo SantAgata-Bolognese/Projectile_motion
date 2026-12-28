@@ -13,20 +13,22 @@ def _finite(name, value):
     return v
 
 
-def check_input(speed, angle_deg, height, time_step=None):
+def check_input(speed, angle_deg, height, time_step=None, allow_downward=False):
     """Validate raw widget values and return floats.
 
-    Speed must be in (0, 30]; angle in [0, 90] degrees; height in [0, 20] m;
-    time_step, when given, in [0.1, 1.0] s. Raises ValueError with a
-    readable message otherwise.
+    Speed must be in (0, 30]; angle in [0, 90] degrees (or [-90, 90] when
+    allow_downward is True, used by the drag integrator for a downward launch
+    from a raised start); height in [0, 20] m; time_step, when given, in
+    [0.1, 1.0] s. Raises ValueError with a readable message otherwise.
     """
     s = _finite("Launch speed", speed)
     a = _finite("Launch angle", angle_deg)
     h = _finite("Starting height", height)
     if not 0.0 < s <= 30.0:
         raise ValueError(f"Launch speed must be above 0 and at most 30 m/s, got {s:g}.")
-    if not 0.0 <= a <= 90.0:
-        raise ValueError(f"Launch angle must be between 0 and 90 degrees, got {a:g}.")
+    lo = -90.0 if allow_downward else 0.0
+    if not lo <= a <= 90.0:
+        raise ValueError(f"Launch angle must be between {lo:g} and 90 degrees, got {a:g}.")
     if not 0.0 <= h <= 20.0:
         raise ValueError(f"Starting height must be between 0 and 20 m, got {h:g}.")
     if time_step is None:

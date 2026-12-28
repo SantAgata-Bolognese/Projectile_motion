@@ -16,4 +16,6 @@
     <div class="sv-card"><h3>Height</h3><p>A raised start lengthens flight and moves the best angle below 45°.</p></div>
   </div>
   <div class="sv-callout"><p><b>Ideal assumptions:</b> no air resistance, a point mass, flat ground at y = 0. The mass has no effect.</p></div>
+  <div class="sv-equation">\[ \dot x = v_x,\quad \dot y = v_y,\quad \dot v_x = -k\,s\,v_x,\quad \dot v_y = -g - k\,s\,v_y \]</div>
+  <p><b>Air drag (numerical):</b> quadratic drag with k in 1/m from 0 to 0.05, integrated with RK45 and a landing event at y = 0.</p>
 </div>
