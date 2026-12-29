@@ -48,8 +48,6 @@ class TestT_UNIT_06(unittest.TestCase):
         after = [(list(s.data.get("x", [])), list(s.data.get("y", [])))
                  for s in _sources(layout)]
         self.assertEqual(before, after)
-        self.assertIn("Air resistance", _status_text(layout) + " " +
-                      _slider(layout, "Air resistance").title) if False else None
         status_texts = [d.text for d in layout.select({"type": Div}) if d.text and "0.06" in d.text]
         self.assertTrue(status_texts, "no visible error message mentions the invalid value")
 
@@ -78,7 +76,12 @@ class TestT_REG_01(unittest.TestCase):
         self.assertTrue(_sources(layout))
 
     def test_t_reg_01_compare_outputs_fixed_inputs(self):
-        """AC9: Compare sources for fixed inputs equal the closed-form engine outputs."""
+        """AC9: Compare path sources for fixed inputs equal the closed-form engine outputs.
+
+        The tab's defaults are Earth for throw A and Moon for throw B, so each path
+        is computed with its own planet's gravity. The check compares the two path
+        sources as an unordered pair, so it does not depend on source order.
+        """
         layout, actions = compare_tab_layout(E, {})
         for sl in layout.select({"type": Slider}):
             if sl.title.startswith("First angle"):
@@ -92,8 +95,10 @@ class TestT_REG_01(unittest.TestCase):
         actions["refresh"]()
         paths = [s for s in _sources(layout) if len(s.data.get("x", [])) == 200]
         self.assertGreaterEqual(len(paths), 2)
-        _, x1, y1 = E.trajectory(20, 30, 0)
-        _, x2, y2 = E.trajectory(20, 60, 0)
+        g_earth = E.planet_gravity("Earth")
+        g_moon = E.planet_gravity("Moon")
+        _, x1, y1 = E.trajectory(20, 30, 0, g=g_earth)
+        _, x2, y2 = E.trajectory(20, 60, 0, g=g_moon)
         got = sorted([(tuple(s.data["x"]), tuple(s.data["y"])) for s in paths])
         want = sorted([(tuple(x1.tolist()), tuple(y1.tolist())),
                        (tuple(x2.tolist()), tuple(y2.tolist()))])
